@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.16)
 project(mymuduo LANGUAGES CXX)
 
 # 设置C++标准
-set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARDD_REQUIRED ON)
 
 # 定义参与编译的源代码文件
