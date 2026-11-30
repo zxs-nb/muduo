@@ -15,7 +15,7 @@ public:
     ~Acceptor();
 
     void setNewConnectionCallback(NewConnectionCallback cb) {
-        newConnectionCallback_ = cb;
+        newConnectionCallback_ = std::move(cb);
     }
 
     bool listening() const { return listening_; }
