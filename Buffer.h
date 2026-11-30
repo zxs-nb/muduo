@@ -26,7 +26,7 @@ public:
     //返回可写字节数
     size_t writableBytes() const
     {
-        buffer_.size() - writerIndex_;
+        return buffer_.size() - writerIndex_;
     }
 
     //返回前向空闲空间的字节数
