@@ -55,8 +55,8 @@ public:
 
     //返回fd相应的事件状态
     bool isNoneEvent() const { return events_ == kNoneEvent; }
-    bool isReadEvent() const { return events_ == kReadEvent; }
-    bool isWriteEvent() const { return events_ == kWriteEvent; }
+    bool isReadEvent() const { return events_ & kReadEvent; }
+    bool isWriteEvent() const { return events_ & kWriteEvent; }
 
     //设置index_
     void setIndex(int index) { index_ = index; }

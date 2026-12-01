@@ -2,12 +2,13 @@
 
 #include <errno.h>
 #include <sys/uio.h>
+#include <unistd.h>
 
 //从fd上读取数据，Poller工作在LT模式
 //Buffer缓冲区是有大小的，但是从fd上读数据时，并不知道tcp数据的最终大小
 ssize_t Buffer::readFd(int fd, int *saveErrno)
 {
-    char extraBuf[65536] = {0};
+    char extraBuf[65536];
     iovec vec[2];
     const size_t writable = writableBytes();
     vec[0].iov_base = beginWrite();
@@ -27,6 +28,16 @@ ssize_t Buffer::readFd(int fd, int *saveErrno)
     else {  //extraBuf中也写入了数据
         writerIndex_ = buffer_.size();
         append(extraBuf, n - writable);
+    }
+    return n;
+}
+
+//发送数据，一次性
+ssize_t Buffer::writeFd(int fd, int *saveErrno)
+{
+    ssize_t n = ::write(fd, peek(), readableBytes());
+    if (n < 0) {
+        *saveErrno = errno;
     }
     return n;
 }

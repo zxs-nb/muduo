@@ -87,12 +87,15 @@ public:
     {
         ensureWritableBytes(len);
         std::copy(data, data + len, beginWrite());
+        writerIndex_ += len;
     }
 
     //读函数，调用read将内核缓冲区的数据读到Buffer缓冲区中
     ssize_t readFd(int fd, int *saveErrno);
-
-    //返回可读位置的指针
+    //写函数，调用write将Buffer中的数据写到内核缓冲区中
+    ssize_t writeFd(int fd, int *saveErrno);
+    
+    // 返回可读位置的指针
     char* beginWrite() 
     {
         return begin() + writerIndex_;

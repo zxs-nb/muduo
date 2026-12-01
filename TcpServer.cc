@@ -3,10 +3,10 @@
 
 #include <memory>
 
-EventLoop* CheckLoopNotNull(EventLoop* loop)
+static EventLoop* CheckLoopNotNull(EventLoop* loop)
 {
     if (loop == nullptr) {
-        LOG_FATAL("%s:%s:%d loop is null!", __FILE__, __FUNCTION__, __LINE__);
+        LOG_FATAL("%s:%s:%d TcpServer loop is null!\n", __FILE__, __FUNCTION__, __LINE__);
     }
     return loop;
 }
@@ -48,11 +48,9 @@ void TcpServer::setThreadNum(int numThreads)
 //开启服务器监听 =>  loop_.loop()
 void TcpServer::start()
 {
-    if (threadPool_->started()) {
-        LOG_DEBUG("%s:%s:%d threadPool_ had started!", __FILE__, __FUNCTION__, __LINE__);
-        return;
+    if (started_++ == 0) {
+        threadPool_->start(threadInitCallback_);
+        //开启监听
+        loop_->runInLoop(std::bind(&Acceptor::listen, acceptor_.get()));
     }
-    threadPool_->start(threadInitCallback_);
-    //开启监听
-    loop_->runInLoop(std::bind(&Acceptor::listen, acceptor_.get()));
 }

@@ -51,7 +51,7 @@ void Channel::handleEvent(Timestamp receiveTime) {
         }
         //如果为空，说明绑定过对应的TcpConnection，但已经析构，故不做任何处理
     }
-    //如果没被绑定过，说明是不需要绑定TcpConnection的Channel
+    //如果没被绑定过，说明是不需要绑定TcpConnection的Channel(acceptChannel_、wakeupChannel_)
     else {
         handleEventWithGuard(receiveTime);
     }
