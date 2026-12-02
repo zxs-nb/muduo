@@ -23,6 +23,7 @@ TcpServer::TcpServer(EventLoop *loop,
                 , threadPool_(std::make_shared<EventLoopThreadPool>(loop_, name_))
                 , connectionCallback_()
                 , messageCallback_()
+                , started_(0)
                 , nextConnId_(1)
 {
     //当有新连接到来时，会执行该回调
