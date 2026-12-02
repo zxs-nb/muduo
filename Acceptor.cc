@@ -27,7 +27,9 @@ Acceptor::Acceptor(EventLoop *loop, const InetAddress &listenAddr, bool reusepor
     acceptSocket_.setReusePort(true);
     acceptSocket_.bindAddress(listenAddr); //bind
     //TcpServer::start() Acceptor.listen 有新用户的连接，要执行一个回调
-    acceptChannel_.setReadCallback(std::bind(&Acceptor::handleRead, this));
+    acceptChannel_.setReadCallback([this](Timestamp){
+        this->handleRead();
+    });
 }
 
 Acceptor::~Acceptor()
