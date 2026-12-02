@@ -45,11 +45,11 @@ std::string InetAddress::toIpPort() const {
 uint16_t InetAddress::toPort() const { return ntohs(addr_.sin_port); }
 
 
-int main()
-{
-    InetAddress addr(8080);
-    std::cout << "目标地址：" << addr.toIpPort() << std::endl;
-    std::cout << "目标ip：" << addr.toIp() << std::endl;
-    std::cout << "目标端口：" << addr.toPort() << std::endl;
-    return 0;
-}
+// int main()
+// {
+//     InetAddress addr(8080);
+//     std::cout << "目标地址：" << addr.toIpPort() << std::endl;
+//     std::cout << "目标ip：" << addr.toIp() << std::endl;
+//     std::cout << "目标端口：" << addr.toPort() << std::endl;
+//     return 0;
+// }
